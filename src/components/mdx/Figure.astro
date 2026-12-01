@@ -1,23 +1,85 @@
 ---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 interface Props {
-  src: string;
+  src: ImageMetadata | string;
   alt: string;
   caption?: string;
+  /** Used only for a string src. An imported image carries its own size. */
   width?: number;
+  /** Used only for a string src. An imported image carries its own size. */
   height?: number;
+  /** Adds a link to the original full-resolution file (imported images only). */
+  fullSize?: boolean;
 }
 
-const { src, alt, caption, width, height } = Astro.props;
+const { src, alt, caption, width, height, fullSize = false } = Astro.props;
+
+// Prose column geometry, from ProseLayout: .page is max-width 720px with
+// 1.25rem side padding, and the root font size is 15px (global.css), so the
+// column is 720 - 2 * 18.75 = 682.5px at its widest. Below 720px the column is
+// the viewport minus the same padding. `sizes` is rounded up slightly, which
+// only ever picks a marginally larger candidate. It uses px because rem in a
+// sizes attribute resolves against the browser default, not this page's root.
+const PAGE_MAX = 720;
+const COLUMN = 683;
+const GUTTERS = 38;
+const sizes = `(min-width: ${PAGE_MAX}px) ${COLUMN}px, calc(100vw - ${GUTTERS}px)`;
+
+// Candidate widths: a phone-width step, the column at 1x, 1.5x, 2x, and a
+// ~3x step, each capped at the source width so nothing is upscaled. The
+// source width itself is the last step (the 3x step caps to it for a source
+// of 2002px), and duplicates collapse for small sources.
+const widthsFor = (sourceWidth: number) => [
+  ...new Set(
+    [480, COLUMN, Math.round(COLUMN * 1.5), COLUMN * 2, COLUMN * 3].map((w) =>
+      Math.min(w, sourceWidth),
+    ),
+  ),
+];
+
+const isImported = typeof src !== 'string';
 ---
 
-<figure class="figure">
-  <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
-  {caption && <figcaption>{caption}</figcaption>}
-</figure>
+<div class="figure-block">
+  <figure class="figure">
+    {isImported ? (
+      <Picture
+        src={src}
+        alt={alt}
+        formats={['avif', 'webp']}
+        fallbackFormat="png"
+        widths={widthsFor(src.width)}
+        sizes={sizes}
+        width={src.width}
+        height={src.height}
+        loading="lazy"
+        decoding="async"
+        class="figure-img"
+      />
+    ) : (
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    )}
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+  {/* Outside <figure>: a figcaption must be the figure's first or last child. */}
+  {isImported && fullSize && <a class="full-size" href={src.src}
+    ><span class="dim" aria-hidden="true">&rarr;</span> open full-size image</a
+  >}
+</div>
 
 <style>
-  .figure {
+  .figure-block {
     margin: 2em 0;
+  }
+  /* Child combinator for specificity: the prose figure rule would otherwise
+     restore a bottom margin between the caption and the full-size link. */
+  .figure-block > .figure {
+    margin: 0;
+  }
+  .figure picture {
+    display: block;
   }
   .figure img {
     max-width: 100%;
@@ -35,5 +97,25 @@ const { src, alt, caption, width, height } = Astro.props;
     text-align: center;
     margin-top: 0.5em;
     line-height: 1.4;
+  }
+  /* Two classes so this wins over the prose link color (.prose a) without
+     !important; same visual pattern as the paper link in ResearchCard. */
+  .figure-block .full-size {
+    display: block;
+    width: fit-content;
+    margin: 0.5em auto 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--fg-muted);
+    text-decoration-color: var(--fg-dim);
+  }
+  .figure-block .full-size:hover,
+  .figure-block .full-size:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+  .figure-block .dim {
+    color: var(--fg-dim);
   }
 </style>
