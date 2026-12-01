@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-16
+updated: 2026-11-30
 ---
 
 ## Building
@@ -8,7 +8,7 @@ updated: 2026-11-16
 
 ## Just finished
 
-- A sole-author paper on how reproducible meta-SAEs are across training seeds, model sizes and widths. Preprint coming soon.
+- A sole-author paper on how reproducible meta-SAEs are across training seeds, model sizes and widths. [Read the preprint](/papers/metasae-width.pdf).
 - A summer at Google on the YouTube AI team, working on efficient neural architectures for video on custom accelerators. The deploy-side constraints map onto the same latency, power, and throughput questions generalist robot models will face on-device.
 
 ## Underway

@@ -21,6 +21,9 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {
       {status === 'in-preparation' && <span class="status" title="Paper in preparation">
         in preparation
       </span>}
+      {status === 'preprint' && <span class="status" title="Preprint under review">
+        preprint
+      </span>}
     </header>
     <div class="meta">
       <span>{dateLabel}</span>

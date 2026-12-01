@@ -72,6 +72,10 @@ const articleSchema = {
     <strong>Status: in preparation.</strong> The paper is not out yet, so this page is a short
     summary. A fuller writeup will follow it.
   </div>}
+  {status === 'preprint' && <div class="status-banner" role="status">
+    <strong>Status: preprint.</strong> The paper is under review. This page is a short summary of
+    it.
+  </div>}
 
   <Content />
 
