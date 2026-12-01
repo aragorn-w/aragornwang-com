@@ -1,6 +1,6 @@
 ---
-company: 'Ricoh USA'
-role: 'Deep Learning Research Intern'
+company: 'Mines Field Session (client: Ricoh USA)'
+role: 'Team Lead'
 location: 'Boulder, CO'
 start: 2025-05-01
 end: 2025-06-30
@@ -15,10 +15,10 @@ tags:
   - 'Industrial Robotics'
 ---
 
-Five-week summer field session, end-to-end build on a synthetic-data pipeline for industrial robotic arms (CSCI 370 capstone, four-person team). Ricoh's robotics group needed labeled training data at scale for paper-stack detection on a Universal Robots Cobot arm in a print-shop assembly cell, and physical capture wouldn't get there. The work was end-to-end: photorealistic scene simulation, diffusion-based scene generation, and a YOLOv11 detector trained on the synthetic output and demonstrated on the target inference hardware.
+Five-week summer field session, end-to-end build on a synthetic-data pipeline for industrial robotic arms (CSCI 370 capstone, four-person team). Ricoh's robotics group needed labeled training data at scale for paper-stack detection on a Universal Robots Cobot arm in a print-shop assembly cell, and physical capture wouldn't get there. The work was end-to-end: photorealistic scene simulation, diffusion-based scene generation, and a YOLOv11 detector trained on the synthetic output.
 
-- Architected and developed a synthetic dataset generation pipeline from scratch for deployment on robotic arms
-- Developed simulations of a physical warehouse assembly environment for seeding diffusion foundation models
-- Trained a modified YOLOv11 object detector for a Universal Robots 20 6-DOF industrial robotic arm
-- Administered Google Cloud VMs with NVIDIA H100 GPUs to generate +10K auto-labeled synthetic images
+- Led a four-person team that built a synthetic training-data pipeline for Ricoh's robotics R&D division; personally wrote the data ingestion and model inference
+- Developed simulations of the print-shop assembly cell for seeding diffusion foundation models
+- Trained a modified YOLOv11 detector for a Universal Robots UR20 6-DOF arm; handed off to Ricoh
+- Administered Google Cloud VMs with NVIDIA H100 GPUs to generate 10,000+ auto-labeled synthetic images
 - Special tools: NVIDIA Cosmos, Omniverse Kit, Isaac Sim, OpenUSD, YOLO, PyTorch, OpenCV, Docker, Git

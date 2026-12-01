@@ -51,7 +51,7 @@ Cloudflare Pages auto-builds on push to `main` (single-branch workflow; no stagi
 
 ## Local-only source materials
 
-`./source/` (gitignored) holds Aragorn's resume, CV, and LinkedIn export PDFs. **Never commit them; never deploy them.** The site explicitly does not expose a downloadable CV — see spec §7.1. The `prebuild` script (`scripts/check-no-cv.mjs`) fails the build loud if any CV/resume artifact lands in `public/` or `src/`.
+`../source/`, outside the repo, holds Aragorn's resume, CV, and LinkedIn export PDFs. **Never commit them; never deploy them.** Since 2026-11-30 the site publishes exactly one CV, `public/aragorn-wang-cv.pdf` (a web build without the phone number); see spec §7.1. The `prebuild` script (`scripts/check-no-cv.mjs`) fails the build if that file is missing or if any other CV/resume artifact lands in `public/` or `src/`.
 
 ## Where things live
 

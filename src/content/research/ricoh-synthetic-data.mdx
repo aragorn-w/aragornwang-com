@@ -47,7 +47,7 @@ A few of the tooling decisions are worth flagging because they were load-bearing
 
 ## Compute and orchestration
 
-The seed-and-render step is the GPU bottleneck. Training, scene editing, and the Cosmos inference passes ran on GPU-equipped workstations (RTX 6000 Ada class) with cloud-burst capacity standing by for larger generation runs; storage and environment management ran in Docker so every team member could pick up an identical stack. Hardware scarcity drove most of the scheduling, and it shaped the iteration pattern of the team more than any architectural decision did.
+The seed-and-render step is the GPU bottleneck. Training and scene editing ran on GPU workstations, and the large synthetic-generation runs ran on Google Cloud VMs with NVIDIA H100 GPUs; storage and environment management ran in Docker so every team member could pick up an identical stack. Hardware scarcity drove most of the scheduling, and it shaped the iteration pattern of the team more than any architectural decision did.
 
 ## What I learned
 
@@ -67,4 +67,4 @@ A few things I'd carry forward:
 
 **The detector's failure modes are debuggable through the scene authoring.** Most of the time the detector regressed on a class, the fix lived upstream: a missing pose distribution, a lighting envelope that didn't match the cell, a distractor object that wasn't represented. Treating the scene graph as the locus of debugging (rather than the model weights) was the right mental model and saved a lot of training cycles.
 
-The pipeline shipped to Ricoh's Robotics Group at handoff: OpenUSD scenes, the Isaac Sim plus Cosmos generator, and a YOLOv11 detector trained on the auto-labeled output. The deeper value is the pipeline itself: each new object class for the cell now costs orders of magnitude less to bring up than a real-world capture campaign would.
+The pipeline shipped to Ricoh's Robotics Group at handoff: OpenUSD scenes, the Isaac Sim plus Cosmos generator, and a YOLOv11 detector trained on the auto-labeled output. The deeper value is the pipeline itself: bringing up a new object class for the cell means editing the scene, not running a new real-world capture campaign.

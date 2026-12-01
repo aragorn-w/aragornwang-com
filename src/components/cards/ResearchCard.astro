@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, date, venue, status, tags, description } = entry.data;
+const { title, date, venue, status, tags, description, pdf } = entry.data;
 const href = `/research/${entry.id.replace(/\.mdx?$/, '')}`;
 const dateLabel = new Intl.DateTimeFormat('en-US', {
   month: 'short',
@@ -15,7 +15,7 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {
 ---
 
 <article class="card">
-  <a href={href} class="link-area">
+  <a href={href} class:list={['link-area', { 'has-paper': pdf }]}>
     <header class="head">
       <h3 class="title">{title}</h3>
       {status === 'in-preparation' && <span class="status" title="Paper in preparation">
@@ -36,6 +36,7 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {
     </ul>}
     <div class="cta"><span class="dim">→</span> read writeup</div>
   </a>
+  {pdf && <a href={pdf} class="paper-link"><span class="dim">→</span> read the paper (PDF)</a>}
 </article>
 
 <style>
@@ -116,6 +117,22 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {
     border: 1px solid var(--border);
     border-radius: 3px;
     background: var(--bg);
+  }
+
+  .link-area.has-paper {
+    padding-bottom: 0.4rem;
+  }
+
+  .paper-link {
+    display: inline-block;
+    margin: 0 1.25rem 1.1rem;
+    color: var(--fg-muted);
+    font-size: 13px;
+  }
+
+  .paper-link:hover,
+  .paper-link:focus-visible {
+    color: var(--accent);
   }
 
   .cta {

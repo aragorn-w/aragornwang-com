@@ -51,9 +51,9 @@ These two families weren't in competition. They were complementary cuts at the s
 
 ## Symbolic regression for equation discovery
 
-The third thread was symbolic regression: using ML not to forecast the ionosphere directly, but to discover compact closed-form equations that describe specific behaviors in the data. The motivation is interpretability and reuse — a discovered equation is something a domain physicist can read, critique, and integrate into existing physics codes, in a way that a learned neural network can't be.
+The third thread was symbolic regression: using ML not to forecast the ionosphere directly, but to discover compact closed-form equations that describe specific behaviors in the data. The motivation is interpretability and reuse: a discovered equation is something a domain physicist can read, critique, and integrate into existing physics codes, in a way that a learned neural network can't be.
 
-This thread was less about replacing the forecasting models and more about building a bridge back to the physics community: when the learned models found structure in the data that the physics-only formulations were missing, symbolic regression was the tool for trying to write that structure down.
+This thread was less about replacing the forecasting models and more about building a bridge back to the physics community: symbolic regression writes structure in the data down as equations a physicist can check, and in this work it recovered known ionospheric physics relations from the data.
 
 ## Data scale and infrastructure
 
@@ -65,14 +65,14 @@ Building the interpolation pipeline well was much of the work. A learned model i
 
 In parallel with the forecasting work, the lab also needed deployable computer vision for multiple-object tracking on military UAV and satellite-constellation platforms. The constraints are different from a typical CV deployment: the categories of objects to track aren't fixed in advance (so a closed-vocabulary detector won't do), retraining onboard is impractical, and the compute budget is whatever the platform has.
 
-The chosen formulation was zero-shot, text-conditioned: semantic segmentation, object detection, and ID assignment driven by natural-language category specifications rather than a fixed class set. That makes the deployment story tractable — you can re-task the platform without retraining — at the cost of more careful prompt engineering and more careful evaluation, since the failure modes of a zero-shot system are subtler than those of a closed-vocabulary one.
+The chosen formulation was zero-shot, text-conditioned: semantic segmentation, object detection, and ID assignment driven by natural-language category specifications rather than a fixed class set. That makes the deployment story tractable: you can re-task the platform without retraining, at the cost of more careful prompt engineering and more careful evaluation, since the failure modes of a zero-shot system are subtler than those of a closed-vocabulary one.
 
 ## What I'd carry forward
 
 Three things stuck with me from the six months:
 
 1. **Physics-informed and pure-learned aren't a binary.** The most useful constraints from the physics weren't the conservation laws (those are easy to encode and hard to learn anything from) but the _symmetries_. Equivariance under coordinate transforms and time reversal, when imposed correctly, narrowed the hypothesis space far more than the conservation losses did.
-2. **Interpretability matters when the consumer is a physicist.** A forecasting model that's 5% better in raw error but is a black box loses to a model that's 3% better and ships with a closed-form equation describing what it found. The downstream work the equation enables is worth more than the marginal error reduction.
-3. **Zero-shot CV is a different deployment posture than closed-vocabulary CV.** It changes how you evaluate, how you handle failure modes, and what kind of human review the system needs in production. Not better or worse, just different — and worth committing to up front rather than retrofitting.
+2. **Interpretability matters when the consumer is a physicist.** A forecasting model that's slightly better in raw error but is a black box loses to a slightly less accurate model that ships with a closed-form equation describing what it found. The downstream work the equation enables is worth more than the marginal error reduction.
+3. **Zero-shot CV is a different deployment posture than closed-vocabulary CV.** It changes how you evaluate, how you handle failure modes, and what kind of human review the system needs in production. Not better or worse, just different, and worth committing to up front rather than retrofitting.
 
 Thanks to the AIR Lab team for the range on a six-month brief that touched most of the modeling stack.

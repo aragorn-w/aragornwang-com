@@ -9,23 +9,28 @@ description: 'A car with a stereo camera and no starting position localizes itse
 
 import Callout from '../../components/mdx/Callout.astro';
 
-<Callout type="info" title="1st place, 2026 MURF Symposium">
-  An earlier, monocular version of this work won **1st Place Oral Presentation** at the 2026 Mines
-  Undergraduate Research Fellowship (MURF) Symposium, selected from 27 teams. The presentation,
-  _SMR-GC: matching a dashcam against satellite imagery for GPS-denied localization_, is archived in
-  the Mines repository with a DOI:
-  [doi.org/10.25676/11124/182044](https://doi.org/10.25676/11124/182044).
+<Callout
+  type="info"
+  title="1st place, Spring 2026 Undergraduate Research Symposium (results later withdrawn)"
+>
+  An earlier, monocular version of this work won **1st Place Oral Presentation** at the Spring 2026
+  Undergraduate Research Symposium at Mines, selected from 26 teams. The presentation, _SMR-GC:
+  Matching a dashcam against satellite imagery for GPS-denied localization_, is archived in the
+  Mines repository with a DOI:
+  [doi.org/10.25676/11124/182044](https://doi.org/10.25676/11124/182044). I later withdrew its
+  results after finding that my code cropped the aerial map at the vehicle's true position, and
+  rebuilt the system from scratch. The repository record carries my withdrawal note.
 </Callout>
 
 ## What
 
 A car with a stereo camera and no starting position localizes itself on a 20 km by 20 km (400 km²) aerial map around Karlsruhe, Germany. While it runs, the method reads only stereo images, camera calibration, and timestamps: no GPS and no IMU.
 
-The map comes from 20 cm aerial orthophotos (LGL-BW). Its layers (roads, buildings, trees) are segmented from that imagery automatically. Stereo visual odometry tracks the car's motion, and matching what the camera sees (road shape, walls, tree trunks) against those layers places the car on the map, then keeps it there as it drives.
+The map comes from 20 cm aerial orthophotos (LGL-BW). Its layers (roads, buildings, trees) are segmented from that imagery automatically. Stereo visual odometry tracks the car's motion, and matching what the camera sees (road shape, walls, tree trunks) against those layers places the car on the map.
 
 ## Where it stands
 
-Experiments use KITTI and KITTI-360. The paper is in preparation with my advisor, Prof. Kaveh Fathian, at the ARIA Lab at Mines, targeting IEEE RA-L.
+Experiments use KITTI and KITTI-360. The paper is in preparation with my advisor, Prof. Kaveh Fathian, at the ARIA Lab at Mines.
 
 ## What's coming
 
