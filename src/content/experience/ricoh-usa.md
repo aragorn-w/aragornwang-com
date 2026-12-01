@@ -19,6 +19,6 @@ Five-week summer field session, end-to-end build on a synthetic-data pipeline fo
 
 - Led a four-person team that built a synthetic training-data pipeline for Ricoh's robotics R&D division; personally wrote the data ingestion and model inference
 - Developed simulations of the print-shop assembly cell for seeding diffusion foundation models
-- Trained a modified YOLOv11 detector for a Universal Robots UR20 6-DOF arm; handed off to Ricoh
+- Showed that Cosmos-Transfer1-7B and Cosmos-Predict1-14B hallucinated too much to turn real video into training data, so we used Cosmos-Transfer only to restyle Isaac Sim renders; handed off to Ricoh
 - Administered Google Cloud VMs with NVIDIA H100 GPUs to generate 10,000+ auto-labeled synthetic images
 - Special tools: NVIDIA Cosmos, Omniverse Kit, Isaac Sim, OpenUSD, YOLO, PyTorch, OpenCV, Docker, Git
