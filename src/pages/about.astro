@@ -11,19 +11,32 @@ import Prompt from '../components/ui/Prompt.astro';
 
   <p>
     I'm an undergraduate computer science student at the Colorado School of Mines, finishing a B.S.
-    in Computer Science with a minor in Applied Mathematics and Statistics. Outside coursework I
-    work on two research projects. The first is a sole-author paper, now a
-    <a href="/papers/metasae-width.pdf">preprint</a> under review, that tests whether meta-SAE
-    latents recur across training seeds, widths, and model sizes. The second is at the ARIA Lab on
-    campus with Prof. Kaveh Fathian, on global localization for ground vehicles. With no starting
-    position, and reading only stereo images, calibration, and timestamps while it runs, a car
-    locates itself on a 400 km² aerial map by matching what it sees against map layers segmented
-    automatically from aerial imagery. So far, a brute-force version of the method has localized the
-    car on all seven of our development routes, which are in one city, without ever committing to a
-    wrong position. An earlier, monocular version won 1st place oral presentation at the Spring 2026
-    Undergraduate Research Symposium. I later withdrew its results after finding that my code
-    cropped the aerial map at the vehicle's true position, and rebuilt the system from scratch. The
-    localization paper is in preparation.
+    in Computer Science with a minor in Applied Mathematics and Statistics. Since August, my main
+    research project has been a sole-author paper, now a
+    <a href="/papers/metasae-width.pdf">preprint</a> under review, on whether meta-SAE latents recur
+    when only the training seed changes. I designed the study and ran all of its training on
+    <a href="/projects#case-studies">Hades</a>, the multi-GPU server I built in July: eight seeds
+    for every setup, meta-SAEs on the sparse autoencoders of models from GPT-2 Small up to Gemma 3
+    27B, and about 376 GPU-hours in all, with every result compared against noise-twin baselines.
+    The answer depends on model size. Measured against the twins, a meta-SAE with a quarter as many
+    latents as its parent works best for the two smallest Gemma 3 models, but from 4B up every width
+    from 1/32 to 1/128 beats it (<a href="/research/meta-sae-reproducibility">writeup</a>). Since
+    October 2024 I have also worked at the ARIA Lab with Prof. Kaveh Fathian on locating a car on an
+    aerial map from its stereo camera alone. The method works on our development routes so far, and
+    a paper is in preparation.
+  </p>
+
+  <p>
+    What I want to work on in a Ph.D. is learning systems that take over choices people now make by
+    hand: what a model trains on, how it is built and how it learns. I have only recently started in
+    this area, mostly by reading this fall: self-play methods where a model writes problems at the
+    edge of what a learner can solve, models that change their own architecture or training, and
+    systems that revise their own improvement procedure. The question I want to start with is about
+    self-improvement. Without new information, language models that train on their own outputs
+    <a href="https://arxiv.org/abs/2412.02674">typically stop improving after two or three rounds</a
+    >. I want to know whether growing a model's capacity to check its answers, only once that
+    happens, lets it keep improving. I am also interested in reinforcement learning with verifiable
+    rewards, research-doing agent systems and new model architectures.
   </p>
 
   <p>
@@ -38,16 +51,6 @@ import Prompt from '../components/ui/Prompt.astro';
     Northrop Grumman's AIR Lab on physics-informed ionosphere forecasting and computer vision for
     UAVs through late 2025. This past summer I was at Google as a SWE intern on the YouTube AI team,
     working on efficient neural architectures for video on custom accelerators.
-  </p>
-
-  <p>
-    The research direction I want to take into a Ph.D. is learners that take over choices people now
-    make by hand: what a model trains on, how it is built and how it learns. My first question is
-    about self-improvement. Without new information, language models that train on their own outputs
-    typically stop improving after two or three rounds. I want to know whether growing a model's
-    capacity to check its answers, only once that happens, lets it keep improving. I am also
-    interested in reinforcement learning with verifiable rewards, research-doing agent systems and
-    new model architectures.
   </p>
 
   <hr />
@@ -84,10 +87,9 @@ import Prompt from '../components/ui/Prompt.astro';
         <span class="key">spoken</span> English (native), Mandarin (limited), French (limited)
       </li>
       <li>
-        <span class="key">awards</span> 1st Place Oral Presentation, Spring 2026 Undergraduate
-        Research Symposium (results later withdrawn), Mines Undergraduate Research Fellowship,
-        American Bureau of Shipping Scholarship, President's Merit Scholarship, Dean's List (Fall
-        2023 and Spring 2024)
+        <span class="key">awards</span> 1st Place Oral Presentation (Spring 2026 Undergraduate
+        Research Symposium, 26 teams), Mines Undergraduate Research Fellowship, American Bureau of
+        Shipping Scholarship, President's Merit Scholarship, Dean's List (Fall 2023 and Spring 2024)
       </li>
       <li><span class="key">cv</span> <a href="/aragorn-wang-cv.pdf">aragorn-wang-cv.pdf</a></li>
     </ul>

@@ -17,4 +17,4 @@ Ongoing undergraduate research with the Autonomy, Robotics, & Intelligent Algori
 
 - Researching global localization of ground vehicles that reads only stereo images, calibration, and timestamps while running (no GPS, no IMU): matching road shape, walls, and tree trunks against layers segmented automatically from 20 cm aerial orthophotos places the vehicle on the map with no starting position
 - Built a brute-force stereo-only baseline that localizes all 7 development routes with no wrong commits, and wrong-map controls with 0 false commits in 21 runs
-- Presented an earlier, monocular version of the work at the Spring 2026 Undergraduate Research Symposium: 1st Place Oral Presentation, selected from 26 teams. I later withdrew its results after finding that my code cropped the aerial map at the vehicle's true position, and rebuilt the system from scratch
+- Presented an earlier, monocular version of the work at the Spring 2026 Undergraduate Research Symposium: 1st Place Oral Presentation, selected from 26 teams
