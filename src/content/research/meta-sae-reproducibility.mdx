@@ -8,6 +8,9 @@ tags: ['sparse autoencoders', 'meta-SAEs', 'reproducibility']
 description: 'Do meta-SAE latents recur across training seeds? Eight seeds per setup, across meta-SAE widths and Gemma 3 model sizes, against noise-twin baselines.'
 ---
 
+import Figure from '../../components/mdx/Figure.astro';
+import widthFig from '../../assets/research/metasae-width-figure.png';
+
 ## What
 
 A sparse autoencoder (SAE) trained on a language model's activations learns a dictionary of latents. A meta-SAE is a second sparse autoencoder trained on the first one's decoder rows, and its latents are meta-latents. This project asks one question: do meta-latents recur when only the training seed changes?
@@ -23,6 +26,13 @@ Each meta-SAE is compared against "noise twin" meta-SAEs, trained on Gaussian ro
 In the reference setup, 64.0% of meta-latents recur at a cosine similarity of 0.7 or more, against 0.07% for the noise twins. On Gemma Scope 2, at most 29.9% recur.
 
 By excess agreement, width 1/4 is best for 270M and 1B. At 4B to 27B, every width from 1/32 to 1/128 beats 1/4, with 1.8 to 3.3 times its recurring fraction. Raw agreement peaks at 1/128 for four of the five model sizes, so excess agreement is the better guide for choosing a meta-SAE's width.
+
+<Figure
+  src={widthFig}
+  alt="Six line-chart panels of agreement (mean matched cosine) against meta-SAE width, from 1/128 (1/256 for 4B) to 1/4 of the parent's latents. Panels for Gemma 3 270M, 1B, 4B, 12B and 27B plot the meta-SAEs' agreement, their noise twins' agreement and the excess between them, with the near-best widths among the six main widths circled: 1/4 for 270M and 1B, 1/128 and 1/64 for 4B, 1/64 for 12B, and 1/64 and 1/32 for 27B. The sixth panel overlays the five excess curves: for 270M and 1B excess agreement rises toward 1/4, while for 4B to 27B it is higher at the narrow widths than at 1/4."
+  caption="Figure 2 of the paper: agreement between seeds (mean matched cosine) for the meta-SAEs (real) and their noise twins (twin), and the excess between them, over meta-SAE width at 2,000 epochs; one panel per Gemma 3 size plus one with all five excess curves. By excess agreement, 1/4 is best for 270M and 1B, and every width from 1/32 to 1/128 beats 1/4 for 4B to 27B; among the six main widths, raw agreement peaks at 1/128 for four of the five sizes."
+  fullSize
+/>
 
 ## Why
 
