@@ -20,7 +20,7 @@ const fmt = new Intl.DateTimeFormat('en-US', {
 });
 const startLabel = fmt.format(start);
 const endLabel = end === 'present' ? 'present' : fmt.format(end);
-const dateRange = `${startLabel} – ${endLabel}`;
+const dateRange = `${startLabel} to ${endLabel}`;
 
 const endDate = end === 'present' ? new Date() : end;
 const months = Math.max(

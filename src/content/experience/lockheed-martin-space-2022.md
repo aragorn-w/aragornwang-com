@@ -1,7 +1,7 @@
 ---
 company: 'Lockheed Martin Space'
 role: 'Machine Learning Research Intern'
-location: 'Littleton, CO'
+location: 'Remote'
 start: 2022-06-01
 end: 2022-08-31
 order: 6
@@ -17,4 +17,4 @@ Returned to Lockheed Space the next summer for a research-track role on satellit
 - Programmed sensitive military space systems (export-controlled information)
 - Researched and applied control theory algorithms and deep learning methods
 - Engineered "Digital Twin" machine learning for satellite magnetic torque rod simulations
-- Final project is still ongoing, awaiting testing for faster-than-real-time simulations aboard target satellites
+- Aimed at faster-than-real-time simulation aboard target satellites

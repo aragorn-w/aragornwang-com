@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Build-time guard per spec §7.1.
-// Fails the build if any CV/resume artifact has been added to public/ or src/.
+// Fails the build if any CV/resume artifact other than the one published CV
+// has been added to public/ or src/.
 //
-// The site does not expose a downloadable CV. If a recruiter or admissions
-// reviewer wants the document, they email Aragorn. Accidentally committing
-// one to public/ would silently undo that policy.
+// Since 2026-11-30 the site publishes exactly one CV, at ALLOWED_PATHS below
+// (a web build without the phone number). Any other CV/resume file, such as a
+// copy from ./source/, still fails the build, so a stray document cannot
+// slip out alongside it.
 //
 // Matches CV/resume tokens (cv, resume, curriculum, vitae) inside any
 // suspicious-extension file. Splits on non-letter separators and camelCase
@@ -15,13 +17,15 @@
 // silently regress.
 
 import { readdirSync, statSync } from 'node:fs';
-import { basename, join, relative } from 'node:path';
+import { basename, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SCAN_DIRS = ['public', 'src'];
 const SUSPICIOUS_EXT = /\.(pdf|docx?|rtf|odt|pages)$/i;
 const SUSPICIOUS_TOKENS = ['cv', 'resume', 'curriculum', 'vitae'];
+// Repo-relative paths, forward slashes. The only CV the site may publish.
+const ALLOWED_PATHS = new Set(['public/aragorn-wang-cv.pdf']);
 
 function normalize(s) {
   // Lowercase + strip combining marks so "Résumé" becomes "resume".
@@ -113,15 +117,32 @@ for (const top of SCAN_DIRS) {
     continue;
   }
   for (const file of walk(full)) {
-    if (isCvLikeFilename(basename(file))) {
-      offenders.push(relative(ROOT, file));
+    const rel = relative(ROOT, file).split(sep).join('/');
+    if (isCvLikeFilename(basename(file)) && !ALLOWED_PATHS.has(rel)) {
+      offenders.push(rel);
     }
+  }
+}
+
+function isRegularFile(path) {
+  try {
+    return statSync(path).isFile();
+  } catch {
+    return false;
+  }
+}
+
+for (const allowed of ALLOWED_PATHS) {
+  if (!isRegularFile(join(ROOT, allowed))) {
+    console.error(`\nx check-no-cv: the published CV ${allowed} is missing or not a file.`);
+    console.error('  The footer and /about link to it; restore the PDF from its LaTeX source.\n');
+    process.exit(1);
   }
 }
 
 if (offenders.length > 0) {
   console.error('\nx check-no-cv: CV/resume artifact detected.');
-  console.error('  The site does not expose downloadable CVs (spec §7.1).');
+  console.error('  The site publishes only public/aragorn-wang-cv.pdf (spec §7.1).');
   console.error('  Move these files out of public/ and src/; keep them in ./source/ instead.\n');
   for (const f of offenders) {
     console.error('   - ' + f);
@@ -130,4 +151,4 @@ if (offenders.length > 0) {
   process.exit(1);
 }
 
-console.log('check-no-cv: no CV/resume artifacts in public/ or src/');
+console.log('check-no-cv: no CV/resume artifacts in public/ or src/ beyond the published CV');

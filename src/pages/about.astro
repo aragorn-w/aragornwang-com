@@ -11,13 +11,19 @@ import Prompt from '../components/ui/Prompt.astro';
 
   <p>
     I'm an undergraduate computer science student at the Colorado School of Mines, finishing a B.S.
-    in Computer Science with a minor in Applied Mathematics and Statistics. Most of my time outside
-    coursework goes to the ARIA Lab on campus, where I'm working on global localization for ground
-    vehicles. With no starting position, and reading only stereo images, calibration, and timestamps
-    while it runs, a car locates itself on a 400 km² aerial map and stays localized as it drives, by
-    matching what it sees against map layers segmented automatically from aerial imagery. An
-    earlier, monocular version took 1st place oral presentation at the 2026 MURF Symposium, and the
-    paper is in preparation.
+    in Computer Science with a minor in Applied Mathematics and Statistics. Outside coursework I
+    work on two research projects. The first is a sole-author paper, now a
+    <a href="/papers/metasae-width.pdf">preprint</a> under review, that tests whether meta-SAE
+    latents recur across training seeds, widths, and model sizes. The second is at the ARIA Lab on
+    campus with Prof. Kaveh Fathian, on global localization for ground vehicles. With no starting
+    position, and reading only stereo images, calibration, and timestamps while it runs, a car
+    locates itself on a 400 km² aerial map by matching what it sees against map layers segmented
+    automatically from aerial imagery. So far, a brute-force version of the method has localized the
+    car on all seven of our development routes, which are in one city, without ever committing to a
+    wrong position. An earlier, monocular version won 1st place oral presentation at the Spring 2026
+    Undergraduate Research Symposium. I later withdrew its results after finding that my code
+    cropped the aerial map at the vehicle's true position, and rebuilt the system from scratch. The
+    localization paper is in preparation.
   </p>
 
   <p>
@@ -27,30 +33,21 @@ import Prompt from '../components/ui/Prompt.astro';
     through hardware-adjacent work. Two summers at Lockheed Martin Space (an AR app for full-scale
     3D model viewing in 2021, then ML research on satellite digital twins in 2022) put me at the
     intersection of machine learning and physical systems before I'd taken a college ML class. The
-    pattern continued through Mines: SEAKR Engineering on satellite boot software in 2024, Ricoh USA
-    on synthetic-data pipelines for industrial robotics in 2025, Northrop Grumman's AIR Lab on
-    physics-informed ionosphere forecasting and computer vision for UAVs through late 2025. In
-    retrospect, the same two questions kept showing up. How do you reduce a model's appetite for
-    real-world data, whether through synthetic generation (Ricoh) or physics-informed priors
-    (Northrop)? And how do you actually ship software that has to run inside hard deployment
-    constraints, whether that's embedded boot software (SEAKR) or accelerator-constrained vision on
-    UAVs (Northrop)? This past summer I was at Google as a SWE intern on the YouTube AI team,
-    working on efficient neural architectures for video on custom accelerators, which is the
-    deploy-side question at scale.
+    pattern continued through Mines: SEAKR Engineering on satellite boot software in 2024, a Mines
+    field session for Ricoh USA on synthetic-data pipelines for industrial robotics in 2025, and
+    Northrop Grumman's AIR Lab on physics-informed ionosphere forecasting and computer vision for
+    UAVs through late 2025. This past summer I was at Google as a SWE intern on the YouTube AI team,
+    working on efficient neural architectures for video on custom accelerators.
   </p>
 
   <p>
-    The research direction I want to take into a PhD is generalist robotics: a single agent that
-    takes a natural-language instruction and executes it on an unfamiliar platform in an unfamiliar
-    environment. Vision-Language-Action models are the closest thing we have to that today, and the
-    two open problems that interest me most are the two that surfaced in my past work. Data
-    efficiency: how little real-world interaction does a generalist policy need before it
-    generalizes off-distribution? Deploy-time efficiency: how do you take a multi-billion-parameter
-    generalist and run it inside a robot's compute, latency, and power budget without losing the
-    generalist behavior? Both sit between clean modeling abstractions and the constraints of real
-    embodiment, and the groups attacking them most directly are working at the intersection of
-    imitation learning, sim-to-real, and on-device inference. That's the kind of group I'd like to
-    do my PhD in.
+    The research direction I want to take into a Ph.D. is learners that take over choices people now
+    make by hand: what a model trains on, how it is built and how it learns. My first question is
+    about self-improvement. Without new information, language models that train on their own outputs
+    typically stop improving after two or three rounds. I want to know whether growing a model's
+    capacity to check its answers, only once that happens, lets it keep improving. I am also
+    interested in reinforcement learning with verifiable rewards, research-doing agent systems and
+    new model architectures.
   </p>
 
   <hr />
@@ -60,17 +57,26 @@ import Prompt from '../components/ui/Prompt.astro';
       <Prompt cmd="cat ~/.profile" />
     </div>
     <ul>
-      <li><span class="key">location</span> Golden, CO</li>
+      <li><span class="key">location</span> Denver, CO</li>
       <li>
         <span class="key">education</span> BS Computer Science, Colorado School of Mines (expected
         Dec 2026, 4.0 GPA)
       </li>
       <li><span class="key">minor</span> Applied Mathematics and Statistics</li>
       <li>
+        <span class="key">paper</span>
+        <a href="/papers/metasae-width.pdf">On Meta-SAE Reproducibility</a> (sole author, preprint
+        under review)
+      </li>
+      <li>
         <span class="key">research</span> ARIA Lab @ Mines: global localization of ground vehicles
         on automatically segmented aerial maps
       </li>
-      <li><span class="key">recent</span> Google SWE intern, YouTube AI (May–Aug 2026)</li>
+      <li><span class="key">recent</span> Google SWE intern, YouTube AI (May to Aug 2026)</li>
+      <li>
+        <span class="key">teaching</span> Research Officer, Mines AI/ML club: weekly paper talks and
+        math-of-ML lectures, and a two-week coding-agents workshop
+      </li>
       <li>
         <span class="key">languages</span> Python, C++, C, Rust, Julia, MATLAB, R, Java, C#, Fortran
       </li>
@@ -78,10 +84,12 @@ import Prompt from '../components/ui/Prompt.astro';
         <span class="key">spoken</span> English (native), Mandarin (limited), French (limited)
       </li>
       <li>
-        <span class="key">awards</span> 1st Place Oral Presentation at the 2026 MURF Symposium,
-        Mines Undergraduate Research Fellowship, American Bureau of Shipping Scholarship,
-        President's Merit Scholarship, Dean's List (2023–present)
+        <span class="key">awards</span> 1st Place Oral Presentation, Spring 2026 Undergraduate
+        Research Symposium (results later withdrawn), Mines Undergraduate Research Fellowship,
+        American Bureau of Shipping Scholarship, President's Merit Scholarship, Dean's List (Fall
+        2023 and Spring 2024)
       </li>
+      <li><span class="key">cv</span> <a href="/aragorn-wang-cv.pdf">aragorn-wang-cv.pdf</a></li>
     </ul>
   </section>
 

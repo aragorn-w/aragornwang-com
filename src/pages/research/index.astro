@@ -12,22 +12,44 @@ const sorted = entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTim
 
 <PageLayout
   title="Research | Aragorn Wang"
-  description="Long-form writeups on robotics perception, synthetic data, physics-informed ML, and interpretability."
+  description="Papers and long-form writeups: meta-SAE reproducibility, vehicle localization on aerial maps, synthetic data, and physics-informed ML."
 >
   <h1 class="page-h1">research</h1>
 
   <p class="intro">
-    Selected long-form writeups. Two threads run through most of these: how to learn from less
-    real-world data (Ricoh, Northrop) and how to localize a vehicle with no starting position by
-    matching what its camera sees against automatically segmented aerial maps (ARIA Lab). Both feed
-    into the open questions I want to work on in a PhD: data efficiency and deploy-time efficiency
-    for generalist robot policies. The meta-SAE study sits outside both, in language-model
-    interpretability. Papers in preparation are marked.
+    Papers first, then longer writeups. My sole-author meta-SAE paper is a preprint under review,
+    and the localization paper with the ARIA Lab is in preparation. The Ricoh and Northrop writeups
+    cover field-session and internship work. The direction I want to take into a Ph.D. is on the
+    <a href="/about">about page</a>.
   </p>
+  <section class="pubs" aria-labelledby="pubs-h">
+    <h2 id="pubs-h" class="prompt-row"><Prompt cmd="cat publications" /></h2>
+    <ul>
+      <li>
+        <strong>Aragorn Wang.</strong> On Meta-SAE Reproducibility: Seed Agreement Across Width and
+        Model Size. Sole author. Preprint, under review, 2026.
+        <a href="/papers/metasae-width.pdf">pdf</a> ·
+        <a href="https://github.com/aragorn-w/metasae-width">code</a> ·
+        <a href="/research/meta-sae-reproducibility">summary</a>
+      </li>
+      <li>
+        <strong>Aragorn Wang and Kaveh Fathian.</strong> Stereo-Only Global Localization of Ground
+        Vehicles over 400 km² of Automatically Segmented Aerial Imagery. In preparation.
+        <a href="/research/aria-segmentation">summary</a>
+      </li>
+      <li>
+        <strong>Talk.</strong> SMR-GC: Matching a dashcam against satellite imagery for GPS-denied
+        localization. Spring 2026 Undergraduate Research Symposium, Colorado School of Mines. 1st
+        place oral presentation, 26 teams. I later withdrew its results after finding that my code
+        cropped the aerial map at the vehicle's true position, and rebuilt the system from scratch.
+        <a href="https://doi.org/10.25676/11124/182044">doi</a>
+      </li>
+    </ul>
+  </section>
 
-  <div class="prompt-row">
+  <h2 class="prompt-row writeups-h">
     <Prompt cmd={`ls -lt research/ → ${sorted.length} writeups`} />
-  </div>
+  </h2>
 
   {sorted.length === 0 ? (
     <p class="empty">
@@ -62,6 +84,35 @@ const sorted = entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTim
   .prompt-row {
     margin-bottom: 1.5rem;
     color: var(--fg-muted);
+  }
+
+  .pubs {
+    margin: 0 0 2.5rem;
+  }
+
+  .pubs h2 {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0 0 1rem;
+  }
+
+  .pubs ul {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: 0.75rem;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 68ch;
+  }
+
+  .writeups-h {
+    font-family: var(--font-mono);
+    font-size: inherit;
+    font-weight: 400;
+    margin-top: 0;
   }
 
   .cards {

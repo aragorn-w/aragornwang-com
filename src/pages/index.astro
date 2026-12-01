@@ -20,7 +20,7 @@ const personSchema = {
 
 <PageLayout
   title="Aragorn Wang"
-  description="AI and robotics undergraduate researcher. CS and math @ Colorado School of Mines. Recently a Google SWE intern doing ML for YouTube."
+  description="Undergraduate ML researcher interested in self-improving language models. CS and math @ Colorado School of Mines. Recently a Google SWE intern doing ML for YouTube."
 >
   <script
     is:inline
@@ -33,8 +33,8 @@ const personSchema = {
   <section class="hero" aria-labelledby="hero-name">
     <h1 id="hero-name">Aragorn Wang</h1>
     <p class="tagline">
-      AI and robotics undergraduate researcher. CS and math @ Colorado School of Mines. Recently a
-      Google SWE intern doing ML for YouTube.<Cursor />
+      Undergraduate ML researcher interested in self-improving language models. CS and math @
+      Colorado School of Mines. Recently a Google SWE intern doing ML for YouTube.<Cursor />
     </p>
   </section>
 
@@ -43,6 +43,12 @@ const personSchema = {
       <Prompt cmd="status" />
     </div>
     <ul class="grid">
+      <li>
+        <div class="head">
+          <a href="/research/meta-sae-reproducibility">meta-SAE paper</a>
+        </div>
+        <div class="sub">sole author, preprint under review</div>
+      </li>
       <li>
         <div class="head"><span class="glyph">@</span> ARIA Lab</div>
         <div class="sub">undergraduate deep learning researcher</div>
@@ -74,8 +80,8 @@ const personSchema = {
         <a href="/research" class="card">
           <div class="title">research/</div>
           <p class="desc">
-            Long-form writeups: ARIA Lab localization, meta-SAE reproducibility, Ricoh synthetic
-            data, Northrop ionosphere PINNs.
+            Papers and long-form writeups: meta-SAE reproducibility, ARIA Lab localization, Ricoh
+            synthetic data, Northrop ionosphere PINNs.
           </p>
           <span class="cta"><span class="dim">→</span> read</span>
         </a>
@@ -127,6 +133,10 @@ const personSchema = {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
+  }
+
+  .currently .grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .currently .grid li {
@@ -211,7 +221,8 @@ const personSchema = {
   }
 
   @media (max-width: 720px) {
-    .grid {
+    .grid,
+    .currently .grid {
       grid-template-columns: 1fr;
     }
     .hero h1 {
