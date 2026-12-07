@@ -135,7 +135,7 @@ function isRegularFile(path) {
 for (const allowed of ALLOWED_PATHS) {
   if (!isRegularFile(join(ROOT, allowed))) {
     console.error(`\nx check-no-cv: the published CV ${allowed} is missing or not a file.`);
-    console.error('  The footer and /about link to it; restore the PDF from its LaTeX source.\n');
+    console.error('  The nav and /about link to it; restore the PDF from its LaTeX source.\n');
     process.exit(1);
   }
 }
