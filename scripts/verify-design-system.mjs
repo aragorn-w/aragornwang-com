@@ -38,7 +38,7 @@ try {
     );
 
     const navLinks = await page.locator('nav.site-nav .link').count();
-    check('Nav: 7 primary links rendered', navLinks === 7, `got ${navLinks}`);
+    check('Nav: 8 primary links rendered', navLinks === 8, `got ${navLinks}`);
 
     // Regression guard for a silent Vite 8 / Lightning CSS failure. The sticky
     // nav's blur is applied with `backdrop-filter`. When Vite switched its
