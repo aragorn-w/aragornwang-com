@@ -3,18 +3,14 @@ import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
-  src: ImageMetadata | string;
+  src: ImageMetadata;
   alt: string;
   caption?: string;
-  /** Used only for a string src. An imported image carries its own size. */
-  width?: number;
-  /** Used only for a string src. An imported image carries its own size. */
-  height?: number;
-  /** Adds a link to the original full-resolution file (imported images only). */
+  /** Adds a link to the original full-resolution file. */
   fullSize?: boolean;
 }
 
-const { src, alt, caption, width, height, fullSize = false } = Astro.props;
+const { src, alt, caption, fullSize = false } = Astro.props;
 
 // Prose column geometry, from ProseLayout: .page is max-width 720px with
 // 1.25rem side padding, and the root font size is 15px (global.css), so the
@@ -38,33 +34,27 @@ const widthsFor = (sourceWidth: number) => [
     ),
   ),
 ];
-
-const isImported = typeof src !== 'string';
 ---
 
 <div class="figure-block">
   <figure class="figure">
-    {isImported ? (
-      <Picture
-        src={src}
-        alt={alt}
-        formats={['avif', 'webp']}
-        fallbackFormat="png"
-        widths={widthsFor(src.width)}
-        sizes={sizes}
-        width={src.width}
-        height={src.height}
-        loading="lazy"
-        decoding="async"
-        class="figure-img"
-      />
-    ) : (
-      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
-    )}
+    <Picture
+      src={src}
+      alt={alt}
+      formats={['avif', 'webp']}
+      fallbackFormat="png"
+      widths={widthsFor(src.width)}
+      sizes={sizes}
+      width={src.width}
+      height={src.height}
+      loading="lazy"
+      decoding="async"
+      class="figure-img"
+    />
     {caption && <figcaption>{caption}</figcaption>}
   </figure>
   {/* Outside <figure>: a figcaption must be the figure's first or last child. */}
-  {isImported && fullSize && <a class="full-size" href={src.src}
+  {fullSize && <a class="full-size" href={src.src}
     ><span class="dim" aria-hidden="true">&rarr;</span> open full-size image</a
   >}
 </div>

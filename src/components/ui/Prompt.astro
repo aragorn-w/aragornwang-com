@@ -1,14 +1,13 @@
 ---
 interface Props {
   cmd?: string;
-  user?: string;
 }
 
-const { cmd, user = 'aragorn' } = Astro.props;
+const { cmd } = Astro.props;
 ---
 
 <span class="prompt">
-  <span class="dim">~/{user} $</span>
+  <span class="dim">~/aragorn $</span>
   {cmd && <span class="cmd"> {cmd}</span>}
 </span>
 
