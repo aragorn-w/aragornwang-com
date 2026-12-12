@@ -17,7 +17,6 @@ const links = [
 const path = Astro.url.pathname;
 function isActive(href: string): boolean {
   if (href.startsWith('#')) return false;
-  if (href === '/') return path === '/';
   return path === href || path.startsWith(href + '/');
 }
 ---

@@ -25,11 +25,9 @@ const dateRange = `${startLabel} to ${endLabel}`;
 const endDate = end === 'present' ? new Date() : end;
 const months = Math.max(
   1,
-  Math.round(
-    (endDate.getUTCFullYear() - start.getUTCFullYear()) * 12 +
-      (endDate.getUTCMonth() - start.getUTCMonth()) +
-      1,
-  ),
+  (endDate.getUTCFullYear() - start.getUTCFullYear()) * 12 +
+    (endDate.getUTCMonth() - start.getUTCMonth()) +
+    1,
 );
 const years = Math.floor(months / 12);
 const remMonths = months % 12;

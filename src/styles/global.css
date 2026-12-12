@@ -2,24 +2,15 @@
 
 /*
  * Tailwind v4 design tokens.
- * Color tokens alias to CSS custom properties so [data-theme] switching is runtime, not build-time.
  */
 @theme {
-  --color-bg: var(--bg);
-  --color-bg-elevated: var(--bg-elevated);
-  --color-fg: var(--fg);
-  --color-fg-muted: var(--fg-muted);
-  --color-fg-dim: var(--fg-dim);
-  --color-accent: var(--accent);
-  --color-accent-subtle: var(--accent-subtle);
-  --color-border: var(--border);
-
   --font-sans: var(--font-jetbrains-mono);
   --font-mono: var(--font-jetbrains-mono);
   --font-serif: var(--font-newsreader);
 }
 
 @layer base {
+  /* Colors resolve through these custom properties so [data-theme] switching is runtime, not build-time. */
   :root,
   :root[data-theme='dark'] {
     color-scheme: dark;

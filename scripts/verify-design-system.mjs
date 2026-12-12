@@ -229,24 +229,16 @@ try {
   // even when the system prefers light. This asserts that intentional behavior;
   // do not "fix" it to follow prefers-color-scheme without a design change.
   // ───────────────────────────────────────────────
-  {
-    const ctxDark = await browser.newContext({ colorScheme: 'dark' });
-    const pageDark = await ctxDark.newPage();
-    await pageDark.goto(BASE);
-    const themeDark = await pageDark.evaluate(() => document.documentElement.dataset.theme);
-    check('Theme: dark when prefers-color-scheme=dark', themeDark === 'dark', `got "${themeDark}"`);
-    await ctxDark.close();
-
-    const ctxLight = await browser.newContext({ colorScheme: 'light' });
-    const pageLight = await ctxLight.newPage();
-    await pageLight.goto(BASE);
-    const themeLight = await pageLight.evaluate(() => document.documentElement.dataset.theme);
-    check(
-      'Theme: dark-first even when prefers-color-scheme=light (no stored pref)',
-      themeLight === 'dark',
-      `got "${themeLight}"`,
-    );
-    await ctxLight.close();
+  for (const [colorScheme, name] of [
+    ['dark', 'Theme: dark when prefers-color-scheme=dark'],
+    ['light', 'Theme: dark-first even when prefers-color-scheme=light (no stored pref)'],
+  ]) {
+    const ctx = await browser.newContext({ colorScheme });
+    const page = await ctx.newPage();
+    await page.goto(BASE);
+    const theme = await page.evaluate(() => document.documentElement.dataset.theme);
+    check(name, theme === 'dark', `got "${theme}"`);
+    await ctx.close();
   }
 
   // ───────────────────────────────────────────────
@@ -283,51 +275,30 @@ try {
   }
 
   // ───────────────────────────────────────────────
-  // Test 5: CRT toggle flips and persists
+  // Tests 5-6: CRT and ligature toggles flip and persist
   // ───────────────────────────────────────────────
-  {
+  for (const t of [
+    { name: 'CRT', toggle: '[data-crt-toggle]', key: 'crt', from: 'off', to: 'on' },
+    { name: 'Ligatures', toggle: '[data-lig-toggle]', key: 'ligatures', from: 'on', to: 'off' },
+  ]) {
     const ctx = await browser.newContext({ colorScheme: 'dark' });
     const page = await ctx.newPage();
     await page.goto(BASE);
     await page.waitForSelector('[data-boot-anim]', { state: 'detached', timeout: 5000 });
+    const current = () => page.evaluate((k) => document.documentElement.dataset[k], t.key);
 
-    const initial = await page.evaluate(() => document.documentElement.dataset.crt);
-    check('CRT: starts off by default', initial === 'off', `got "${initial}"`);
+    const initial = await current();
+    check(`${t.name}: starts ${t.from} by default`, initial === t.from, `got "${initial}"`);
 
-    await page.locator('[data-crt-toggle]').click();
-    const afterClick = await page.evaluate(() => document.documentElement.dataset.crt);
-    const stored = await page.evaluate(() => localStorage.getItem('crt'));
-    check('CRT: flips to on', afterClick === 'on', `got "${afterClick}"`);
-    check('CRT: persists to localStorage', stored === 'on', `got "${stored}"`);
-
-    await page.reload();
-    const afterReload = await page.evaluate(() => document.documentElement.dataset.crt);
-    check('CRT: persists across reload', afterReload === 'on', `got "${afterReload}"`);
-
-    await ctx.close();
-  }
-
-  // ───────────────────────────────────────────────
-  // Test 6: Ligature toggle flips and persists
-  // ───────────────────────────────────────────────
-  {
-    const ctx = await browser.newContext({ colorScheme: 'dark' });
-    const page = await ctx.newPage();
-    await page.goto(BASE);
-    await page.waitForSelector('[data-boot-anim]', { state: 'detached', timeout: 5000 });
-
-    const initial = await page.evaluate(() => document.documentElement.dataset.ligatures);
-    check('Ligatures: starts on by default', initial === 'on', `got "${initial}"`);
-
-    await page.locator('[data-lig-toggle]').click();
-    const afterClick = await page.evaluate(() => document.documentElement.dataset.ligatures);
-    const stored = await page.evaluate(() => localStorage.getItem('ligatures'));
-    check('Ligatures: flips to off', afterClick === 'off', `got "${afterClick}"`);
-    check('Ligatures: persists to localStorage', stored === 'off', `got "${stored}"`);
+    await page.locator(t.toggle).click();
+    const afterClick = await current();
+    const stored = await page.evaluate((k) => localStorage.getItem(k), t.key);
+    check(`${t.name}: flips to ${t.to}`, afterClick === t.to, `got "${afterClick}"`);
+    check(`${t.name}: persists to localStorage`, stored === t.to, `got "${stored}"`);
 
     await page.reload();
-    const afterReload = await page.evaluate(() => document.documentElement.dataset.ligatures);
-    check('Ligatures: persists across reload', afterReload === 'off', `got "${afterReload}"`);
+    const afterReload = await current();
+    check(`${t.name}: persists across reload`, afterReload === t.to, `got "${afterReload}"`);
 
     await ctx.close();
   }
