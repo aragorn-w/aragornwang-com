@@ -1,10 +1,6 @@
 ---
-updated: 2026-11-30
+updated: 2026-12-22
 ---
-
-## Building
-
-- A second paper, with the ARIA Lab at Mines: _Stereo-Only Global Localization of Ground Vehicles over 400 km² of Automatically Segmented Aerial Imagery_ (working title). In preparation.
 
 ## Just finished
 
@@ -13,7 +9,7 @@ updated: 2026-11-30
 
 ## Underway
 
-- My final semester at Mines, and the PhD application cycle.
+- Graduated from Mines in December 2026. Ph.D. applications are in, and decisions are pending.
 
 ## Thinking about
 

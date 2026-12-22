@@ -31,9 +31,8 @@ try {
     const tagline = (await page.textContent('.tagline'))?.replace(/\s+/g, ' ').trim();
     check(
       'Home: tagline contains expected copy',
-      tagline?.includes(
-        'Undergraduate ML researcher interested in self-improving language models',
-      ) && tagline?.includes('Google SWE intern'),
+      tagline ===
+        'ML researcher interested in self-improving language models. CS and math graduate of the Colorado School of Mines. Recently a Google SWE intern doing ML for YouTube.',
       `got "${tagline}"`,
     );
 
