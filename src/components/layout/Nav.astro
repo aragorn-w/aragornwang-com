@@ -2,12 +2,13 @@
 import ThemeToggle from '../ui/ThemeToggle.astro';
 import CRTToggle from '../ui/CRTToggle.astro';
 import LigatureToggle from '../ui/LigatureToggle.astro';
+import { publishedPosts } from '../../lib/published-posts';
 
 const links = [
   { href: '/about', label: 'about' },
   { href: '/experience', label: 'experience' },
   { href: '/research', label: 'research' },
-  { href: '/blog', label: 'blog' },
+  ...(publishedPosts.length > 0 ? [{ href: '/blog', label: 'blog' }] : []),
   { href: '/projects', label: 'projects' },
   { href: '/now', label: 'now' },
   { href: '/aragorn-wang-cv.pdf', label: 'cv' },

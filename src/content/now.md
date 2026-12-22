@@ -4,12 +4,13 @@ updated: 2026-12-22
 
 ## Just finished
 
+- Graduated from Mines in December 2026.
 - A sole-author paper on how reproducible meta-SAEs are across training seeds, model sizes and widths. [Read the preprint](/papers/metasae-width.pdf).
 - A summer at Google on the YouTube AI team, working on efficient neural architectures for video on custom accelerators.
 
 ## Underway
 
-- Graduated from Mines in December 2026. Ph.D. applications are in, and decisions are pending.
+- Ph.D. applications are in, and decisions are pending.
 
 ## Thinking about
 

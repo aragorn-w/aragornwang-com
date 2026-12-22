@@ -18,9 +18,6 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {
   <a href={href} class:list={['link-area', { 'has-paper': pdf }]}>
     <header class="head">
       <h3 class="title">{title}</h3>
-      {status === 'in-preparation' && <span class="status" title="Paper in preparation">
-        in preparation
-      </span>}
       {status === 'preprint' && <span class="status" title="Preprint under review">
         preprint
       </span>}

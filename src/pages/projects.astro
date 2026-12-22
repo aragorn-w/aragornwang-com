@@ -26,7 +26,7 @@ function metaFor(repo: string): GithubMeta | undefined {
 ---
 
 <PageLayout
-  title="Projects — Aragorn Wang"
+  title="Projects | Aragorn Wang"
   description="Public code, plus case studies of work with no public code."
 >
   <h1 class="page-h1">projects</h1>
@@ -34,15 +34,11 @@ function metaFor(repo: string): GithubMeta | undefined {
   <section class="section" aria-labelledby="public-code">
     <header class="section-head">
       <h2 id="public-code"><Prompt cmd="ls public/" /></h2>
-      <p class="section-sub">
-        Selected open-source repos. Stars and last-updated come from a weekly-cached GitHub fetch.
-      </p>
+      <p class="section-sub">Selected open-source repos.</p>
     </header>
 
     {sortedProjects.length === 0 ? (
-      <p class="empty">
-        <span class="dim">[</span>no entries yet — populated in step 7<span class="dim">]</span>
-      </p>
+      <p class="empty"><span class="dim">[</span>no entries yet<span class="dim">]</span></p>
     ) : (
       <ul class="cards">
         {sortedProjects.map((entry) => <li>
@@ -62,9 +58,7 @@ function metaFor(repo: string): GithubMeta | undefined {
     </header>
 
     {sortedCaseStudies.length === 0 ? (
-      <p class="empty">
-        <span class="dim">[</span>no entries yet — populated in step 7<span class="dim">]</span>
-      </p>
+      <p class="empty"><span class="dim">[</span>no entries yet<span class="dim">]</span></p>
     ) : (
       <ul class="cards">
         {sortedCaseStudies.map((entry) => <li>
@@ -113,7 +107,7 @@ function metaFor(repo: string): GithubMeta | undefined {
     padding: 0;
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   }
 
   .empty {
