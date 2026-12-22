@@ -20,10 +20,7 @@ const sorted = entries.sort((a, b) => {
 });
 ---
 
-<PageLayout
-  title="Experience — Aragorn Wang"
-  description="Industry and research roles, reverse-chronological."
->
+<PageLayout title="Experience | Aragorn Wang" description="Industry and research roles.">
   <h1 class="page-h1">experience</h1>
 
   <div class="prompt-row">
@@ -32,7 +29,7 @@ const sorted = entries.sort((a, b) => {
 
   {sorted.length === 0 ? (
     <p class="empty">
-      <span class="dim">[</span>no entries yet — populated in step 7 from resume
+      <span class="dim">[</span>no entries yet
       <span class="dim">]</span>
     </p>
   ) : (

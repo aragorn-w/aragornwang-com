@@ -45,9 +45,7 @@ const sorted = entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTim
   </h2>
 
   {sorted.length === 0 ? (
-    <p class="empty">
-      <span class="dim">[</span>no writeups yet: populated in step 7<span class="dim">]</span>
-    </p>
+    <p class="empty"><span class="dim">[</span>no writeups yet<span class="dim">]</span></p>
   ) : (
     <ul class="cards">
       {sorted.map((entry) => <li>

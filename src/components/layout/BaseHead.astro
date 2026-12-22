@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import { publishedPosts } from '../../lib/published-posts';
 
 interface Props {
   title: string;
@@ -36,7 +37,9 @@ const imageURL = new URL(image, Astro.site).href;
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageURL} />
 
-<link rel="alternate" type="application/rss+xml" title="aragornwang.com" href="/rss.xml" />
+{publishedPosts.length > 0 && (
+  <link rel="alternate" type="application/rss+xml" title="aragornwang.com" href="/rss.xml" />
+)}
 <link rel="sitemap" href="/sitemap-index.xml" />
 
 <script is:inline>

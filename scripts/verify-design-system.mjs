@@ -37,7 +37,21 @@ try {
     );
 
     const navLinks = await page.locator('nav.site-nav .link').count();
-    check('Nav: 8 primary links rendered', navLinks === 8, `got ${navLinks}`);
+    // The blog link and the RSS discovery tag appear only once a post is
+    // published, and the feed lists exactly the published posts.
+    const feed = await (await ctx.request.get(BASE + '/rss.xml')).text();
+    const wantBlog = feed.includes('<item>') ? 1 : 0;
+    check(
+      `Nav: ${7 + wantBlog} primary links rendered`,
+      navLinks === 7 + wantBlog,
+      `got ${navLinks}`,
+    );
+    const blogLinks = await page.locator('nav.site-nav a[href="/blog"]').count();
+    check('Nav: blog link only with a published post', blogLinks === wantBlog, `got ${blogLinks}`);
+    const rssTags = await page
+      .locator('link[rel="alternate"][type="application/rss+xml"][href="/rss.xml"]')
+      .count();
+    check('RSS discovery tag only with a published post', rssTags === wantBlog, `got ${rssTags}`);
 
     // Regression guard for a silent Vite 8 / Lightning CSS failure. The sticky
     // nav's blur is applied with `backdrop-filter`. When Vite switched its
