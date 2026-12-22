@@ -31,7 +31,7 @@ Four stages, end-to-end:
 3. **Auto-labeling.** Because the boxes come from the scene graph rather than from a separate labeling pass, every generated frame is labeled at the source. There's no human in the loop after the scene is authored.
 4. **Detector training.** A YOLOv11 architecture, modified for the specific class set and image geometry, trained on the auto-labeled corpus. The output detector is the artifact that ships back to the arm.
 
-The chain looks linear, but the loop closes back at stage 1: any failure mode the trained detector exhibits in physical evaluation can be addressed by editing the scene authoring (more poses, different lighting envelopes, additional distractor objects) and regenerating.
+The chain looks linear, but the loop closes back at stage 1: any failure mode the trained detector exhibits can be addressed by editing the scene authoring (more poses, different lighting envelopes, additional distractor objects) and regenerating.
 
 ## Tooling choices
 
@@ -54,17 +54,17 @@ The seed-and-render step is the GPU bottleneck. Training and scene editing ran o
 A few things I'd carry forward:
 
 <Callout type="tldr" title="One-line version">
-  Carry the bounding boxes through the scene graph instead of labeling after rendering, lean on a
-  foundation diffusion model for the realism gap, and treat scene authoring (not the detector) as
+  Carry the bounding boxes through the scene graph instead of labeling after rendering, use the
+  diffusion model only to restyle simulated renders, and treat scene authoring (not the detector) as
   the place where bugs live.
 </Callout>
 
 **Auto-labeling at the scene-authoring layer changes the iteration economics.** The traditional synthetic-data flow is "render, then label", which retains a labeling bottleneck even when the rendering itself is free. Carrying the bounding boxes through from the scene graph removes the bottleneck entirely. The cost per new variant becomes the cost of editing the scene, not the cost of labeling.
 
-**Diffusion-foundation seeding closes most of the realism gap that a physics-based renderer struggles with.** The texture, lighting, and material variation that a hand-tuned shader has trouble expressing comes nearly free out of a conditioned diffusion model. The tradeoff is some loss of strict physical correctness in the rendered frames, which is fine for object detection but would matter for tasks that depend on photometric measurements (depth from shading, polarimetric inference, anything that treats pixel intensity as a calibrated quantity).
+**Cosmos was limited to restyling renders.** Cosmos-Transfer1-7B and Cosmos-Predict1-14B hallucinated too much to turn real video into training data, so we used Cosmos-Transfer only to restyle Isaac Sim renders.
 
 **OpenUSD is the right interchange format if you're touching more than one piece of NVIDIA's robotics stack.** The temptation to roll your own scene format dies the first time you have to round-trip a robot definition between two tools. USD also gave the scene a structure that the team could reason about visually instead of through code diffs.
 
 **The detector's failure modes are debuggable through the scene authoring.** Most of the time the detector regressed on a class, the fix lived upstream: a missing pose distribution, a lighting envelope that didn't match the cell, a distractor object that wasn't represented. Treating the scene graph as the locus of debugging (rather than the model weights) was the right mental model and saved a lot of training cycles.
 
-The pipeline shipped to Ricoh's Robotics Group at handoff: OpenUSD scenes, the Isaac Sim plus Cosmos generator, and a YOLOv11 detector trained on the auto-labeled output. The deeper value is the pipeline itself: bringing up a new object class for the cell means editing the scene, not running a new real-world capture campaign.
+The pipeline shipped to Ricoh's Robotics Group at handoff: OpenUSD scenes, the Isaac Sim plus Cosmos generator, and a YOLOv11 detector trained on the auto-labeled output.

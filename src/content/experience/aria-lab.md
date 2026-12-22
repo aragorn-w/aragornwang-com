@@ -13,7 +13,7 @@ tags:
   - 'Semantic Segmentation'
 ---
 
-Undergraduate research with the Autonomy, Robotics, & Intelligent Algorithms Lab at Mines, advised by Prof. Kaveh Fathian, on localizing a ground vehicle over a 400 km² search area by matching what its stereo camera sees against automatically segmented aerial maps.
+Undergraduate research with the Autonomy, Robotics, & Intelligent Algorithms Lab at Mines, advised by Dr. Kaveh Fathian, on localizing a ground vehicle over a 400 km² search area by matching what its stereo camera sees against automatically segmented aerial maps.
 
 - Researched global localization of ground vehicles that reads only stereo images, calibration, and timestamps while running (no GPS, no IMU): matching road shape, walls, and tree trunks against layers segmented automatically from 20 cm aerial orthophotos places the vehicle on the map with no starting position
 - Built a brute-force stereo-only baseline that localizes all 7 development routes with no wrong commits, and wrong-map controls with 0 false commits in 21 runs
