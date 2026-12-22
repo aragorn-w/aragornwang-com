@@ -65,6 +65,6 @@ A few things I'd carry forward:
 
 **OpenUSD is the right interchange format if you're touching more than one piece of NVIDIA's robotics stack.** The temptation to roll your own scene format dies the first time you have to round-trip a robot definition between two tools. USD also gave the scene a structure that the team could reason about visually instead of through code diffs.
 
-**The detector's failure modes are debuggable through the scene authoring.** Most of the time the detector regressed on a class, the fix lived upstream: a missing pose distribution, a lighting envelope that didn't match the cell, a distractor object that wasn't represented. Treating the scene graph as the locus of debugging (rather than the model weights) was the right mental model and saved a lot of training cycles.
+**The detector's failure modes are debuggable through the scene authoring.** Most of the time the detector regressed on a class in the synthetic validation frames, the fix lived upstream: a missing pose distribution, a lighting envelope that didn't match the cell, a distractor object that wasn't represented. Treating the scene graph as the locus of debugging (rather than the model weights) was the right mental model and saved a lot of training cycles.
 
 The pipeline shipped to Ricoh's Robotics Group at handoff: OpenUSD scenes, the Isaac Sim plus Cosmos generator, and a YOLOv11 detector trained on the auto-labeled output.
