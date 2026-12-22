@@ -12,7 +12,7 @@ tags:
   - 'Custom Accelerators'
 ---
 
-Worked on YouTube's AI team, researching and engineering efficient model architectures for video processing infrastructure.
+Received a full-time return offer. Worked on YouTube's AI team, researching and engineering efficient model architectures for video processing infrastructure.
 
 - Exceeded the 4x compression milestone for custom video accelerator silicon with restoration and super-resolution CNNs at 5.9x parameter and compute reduction (~83% less gate area) that hold the ≥80% perceptual quality target.
 - Accelerated model pretraining 12.1x (37.5 h to 3.1 h) and data ingestion 35.7x (180 to 6,430 samples/sec), nearly doubling Cloud TPU utilization from ~44% to ~81%, by building an offline dataset pre-generation pipeline and multi-threaded data loaders.
